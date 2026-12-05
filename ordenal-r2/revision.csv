@@ -1,0 +1,21 @@
+﻿SKU,A_MXN,B_MXN,estado,motivo
+P-001,110,110,Coincide,Sin diferencia de precio
+P-002,120,120,Coincide,Sin diferencia de precio
+P-003,130,130,Coincide,Sin diferencia de precio
+P-004,140,150,Revisar,Precio distinto
+P-005,150,150,Coincide,Sin diferencia de precio
+P-006,160,160,Coincide,Sin diferencia de precio
+P-007,170,170,Coincide,Sin diferencia de precio
+P-008,180,180,Coincide,Sin diferencia de precio
+P-009,190,200,Revisar,Precio distinto
+P-010,200,200,Coincide,Sin diferencia de precio
+P-011,210,210,Coincide,Sin diferencia de precio
+P-012,220,220,Coincide,Sin diferencia de precio
+P-013,230,240,Revisar,Precio distinto
+P-014,240,240,Coincide,Sin diferencia de precio
+P-015,250,250,Coincide,Sin diferencia de precio
+P-016,260,260,Coincide,Sin diferencia de precio
+P-017,270,270,Coincide,Sin diferencia de precio
+P-018,280,290,Revisar,Precio distinto
+P-019,290,290,Coincide,Sin diferencia de precio
+P-020,300,,Revisar,Sin registro en B
