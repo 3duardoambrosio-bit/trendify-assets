@@ -1,0 +1,21 @@
+SKU,A_MXN,B_MXN,status,reason
+P-001,110,110,Match,No price difference
+P-002,120,120,Match,No price difference
+P-003,130,130,Match,No price difference
+P-004,140,150,Review,Different price
+P-005,150,150,Match,No price difference
+P-006,160,160,Match,No price difference
+P-007,170,170,Match,No price difference
+P-008,180,180,Match,No price difference
+P-009,190,200,Review,Different price
+P-010,200,200,Match,No price difference
+P-011,210,210,Match,No price difference
+P-012,220,220,Match,No price difference
+P-013,230,240,Review,Different price
+P-014,240,240,Match,No price difference
+P-015,250,250,Match,No price difference
+P-016,260,260,Match,No price difference
+P-017,270,270,Match,No price difference
+P-018,280,290,Review,Different price
+P-019,290,290,Match,No price difference
+P-020,300,,Review,No record in B
