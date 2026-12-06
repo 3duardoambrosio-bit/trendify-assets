@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "dispatch": "BLOCKED",
+  "release": null,
+  "approvedTemplate": null,
+  "checks": {
+    "siteParity": false,
+    "desktopMobile": false,
+    "chatAndTools": false,
+    "downloadsContact": false,
+    "receiverES": false,
+    "receiverEN": false
+  },
+  "reason": "Bilingual release incomplete; public URLs and received email rendering not verified. No prospect emails authorized through the canonical path."
+}
