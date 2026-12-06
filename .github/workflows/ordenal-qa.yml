@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: '22'
       - run: node operations/ordenal-release/preflight.test.mjs
+      - run: node operations/ordenal-release/markup.test.mjs
       - run: node operations/ordenal-release/verify.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.51.1
       - run: npx playwright install --with-deps chromium
