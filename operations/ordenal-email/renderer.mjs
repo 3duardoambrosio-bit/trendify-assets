@@ -36,3 +36,20 @@ export function renderEmail(lang, fields) {
     return escape(values[key]);
   });
 }
+
+export const areas = Object.freeze(['oportunidad','rentabilidad','operacion','ecommerce','datos','tecnologia']);
+// Personalize content; never alter the canonical visual markup.
+// This only builds a message, not sends it. Validate live pages and recipient
+// rendering before passing the result to the Gmail send operation.
+export function prepareEmail({lang,area,subject,greeting,observation,offer,question}) {
+  if(!Object.hasOwn(locales,lang)) throw new Error('Invalid language');
+  if(!areas.includes(area)) throw new Error('Invalid area');
+  for(const [key,value] of Object.entries({subject,greeting,observation,offer,question})) {
+    if(typeof value!=='string'||!value.trim()) throw new Error('Missing '+key);
+  }
+  if(/[\r\n]/.test(subject)) throw new Error('Invalid subject');
+  const l=locales[lang],root='https://3duardoambrosio-bit.github.io/trendify-assets/ordenal-r2/'+(lang==='en'?'en/':'');
+  const fields={GREETING:greeting,OBSERVATION:observation,OFFER:offer,QUESTION:question,HOME_URL:root,AREA_URL:root+'area-'+area+'.html',CAPABILITIES_URL:root+'capacidades.html'};
+  const body=[greeting,observation,offer,l.SCOPE,l.CTA+' '+fields.HOME_URL,l.AREA_LABEL+': '+fields.AREA_URL,l.CAPABILITIES_LABEL+': '+fields.CAPABILITIES_URL,question,l.SIGNOFF,'Eduardo Ambrosio\nORDENAL\n'+l.SIGNATURE+'\ncontacto.ordenal@gmail.com'].join('\n\n');
+  return {subject,body,html_body:renderEmail(lang,fields)};
+}
