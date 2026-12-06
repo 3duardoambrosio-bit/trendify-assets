@@ -11,5 +11,13 @@
     "receiverES": false,
     "receiverEN": false
   },
-  "reason": "Bilingual release incomplete; public URLs and received email rendering not verified. No prospect emails authorized through the canonical path."
+  "reason": "Bilingual pages implemented. Previous candidate passed static QA and 100 browser cases at 5b3fe4f66f86d7f24fac8d340d6554755e7f6568; current strengthened verifier requires fresh regression. Visual/accessibility, received emails, public release and live destinations remain unapproved. Dispatch stays blocked.",
+  "lastVerified": {
+    "commit": "5b3fe4f66f86d7f24fac8d340d6554755e7f6568",
+    "workflowRun": 47646726237,
+    "staticPages": 38,
+    "browserPassed": 100,
+    "browserFailed": 0,
+    "scope": "Branch served locally in Chromium, not production or recipient rendering"
+  }
 }
