@@ -27,6 +27,14 @@ jobs:
       - run: node operations/ordenal-release/preflight.test.mjs
       - run: node operations/ordenal-release/markup.test.mjs
       - run: node operations/ordenal-release/verify.mjs
-      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium
       - run: node operations/ordenal-release/browser.test.mjs
+      - run: node operations/ordenal-release/accessibility.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordenal-visual-accessibility
+          path: qa-output/
+          if-no-files-found: ignore
+          retention-days: 7
