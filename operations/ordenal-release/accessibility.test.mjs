@@ -21,7 +21,7 @@ await fs.mkdir('qa-output/screenshots',{recursive:true});
 async function audit(page,key){
  await page.evaluate(axe.source);
  const result=await page.evaluate(async tags=>await window.axe.run(document,{runOnly:{type:'tag',values:tags}}),tags);
- return {key,violations:result.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map(v=>({id:v.id,nodes:v.nodes.length})),passes:result.passes.length};
+ return {key,violations:result.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map(v=>({id:v.id,nodes:v.nodes.length,details:v.nodes.map(n=>({target:n.target,summary:n.failureSummary??null,checks:[...n.any,...n.all,...n.none].map(c=>({id:c.id,message:c.message,data:c.data??null}))}))})),passes:result.passes.length};
 }
 try{
  for(const lang of ['es','en'])for(const width of [1440,390]){
