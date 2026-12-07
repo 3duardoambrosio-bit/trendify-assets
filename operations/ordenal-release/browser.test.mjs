@@ -61,6 +61,20 @@ try{
     assert.equal(new URL(href,page.url()).hash,'#propuesta');
     assert.deepEqual(exceptions,[]);
    });
+   await check(lang+'/'+width+'/orientation accessible progress',async()=>{
+    await go('orientacion.html');const progress=page.locator('#ord-orientation-progress');
+    assert.equal(await progress.getAttribute('role'),'progressbar');
+    assert.equal(await progress.getAttribute('aria-valuenow'),'0');
+    for(let i=0;i<3;i++){
+     await page.locator('#guide-content input[type="radio"]').first().check();
+     await page.locator('#guide-content').getByRole('button',{name:i===2?(lang==='es'?'Ver mi orientación →':'View my guidance →'):(lang==='es'?'Continuar →':'Continue →'),exact:true}).click();
+     assert.equal(await progress.getAttribute('aria-valuenow'),String(i+1));
+    }
+    assert.equal(await progress.getAttribute('aria-valuetext'),lang==='es'?'Orientación completada':'Guidance complete');
+    await page.locator('#guide-content').getByRole('button',{name:lang==='es'?'Cambiar respuestas':'Change answers',exact:true}).click();
+    assert.equal(await progress.getAttribute('aria-valuenow'),'0');
+    assert.deepEqual(exceptions,[]);
+   });
    await check(lang+'/'+width+'/catalog filter',async()=>{
     await go('capacidades.html');assert.equal(await page.locator('.cap').count(),26);
     await page.locator('#search').fill(lang==='es'?'proveedor':'supplier');
